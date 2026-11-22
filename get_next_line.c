@@ -1,25 +1,34 @@
 #include "get_next_line.h"
 
-char    *get_next_line(int fd)
-{   
-    char *s;
-    char *s_saver;
-    char buffer_helper[BUFFER_SIZE + 1];
-    int r = 0;
-    char *found_new_line;
 
-    found_new_line = NULL;
-    s = malloc(1);
-    *s = '\0';
-    //int fd = open("file.txt", O_RDONLY);
+char    *get_next_line(int fd)
+{
+    char	buffer_helper[BUFFER_SIZE + 1];
+    char *rest;
+    static char *s;
+    char *line;
+    int r = 0;
+    char *found_new_line = NULL;
+
+    found_new_line = ft_strchr(s, '\n');
     while (!found_new_line && (r = read(fd, buffer_helper, BUFFER_SIZE)) > 0)
     {
         buffer_helper[r] = '\0';
-        s_saver = s;
-        s_saver = ft_strjoin(s_saver, buffer_helper);
-        free(s);
-        s = s_saver;
+
+        line = ft_strjoin(s, buffer_helper);
+        //free(s); cheak wither it hase already somthing inside it so u can free it
+        s = line;
         found_new_line = ft_strchr(s, '\n');
     }
-    return(s);
+    if (!found_new_line)
+    {
+        line = s;
+        s = NULL;
+        return (line);
+    }
+    rest = ft_substr(s, found_new_line - s + 1, ft_strlen(s) - (found_new_line - s + 1));
+    line = ft_substr(s, 0, found_new_line - s + 1);
+    //free(s);
+    s = rest;
+    return(line);
 }

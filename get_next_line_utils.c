@@ -15,7 +15,9 @@ int	ft_copy(const char *s1, char *p)
 }
 int     ft_strlen(const char *s)
 {
-    int     i = 0;
+    if (!s)
+		return 0;
+	size_t     i = 0;
     while(s[i])
         i++;
     return(i);
@@ -29,6 +31,8 @@ char	*ft_strjoin(char const *s1, char const *s2)
 
 	i = 0;
 	j = 0;
+	if (!s1)
+		return ((char *)s2);
 	if (!s1 || !s2)
 		return (NULL);
 	s_allo = ft_strlen(s1) + ft_strlen(s2);
@@ -47,6 +51,8 @@ char	*ft_strjoin(char const *s1, char const *s2)
 }
 char	*ft_strchr(const char *s, int c)
 {
+	if (!s)
+		return (NULL);
 	size_t i;
 	i = 0;
 	while (s[i])
@@ -56,4 +62,30 @@ char	*ft_strchr(const char *s, int c)
 		i++;
 	}
 	return (NULL);
+}
+char	*ft_substr(char const *s, unsigned int start, size_t len)
+{
+	size_t	i;
+	size_t	s_len;
+	char	*p;
+
+	i = 0;
+	s_len = ft_strlen(s);
+	if (s == NULL)
+		return NULL;
+	if (start > s_len)
+		len = 0;
+	if (len > s_len - start)
+		len = s_len - start;
+	p = malloc(len * sizeof(char)+ 1);
+	if (p == NULL)
+		return (NULL);
+	while (i < len)
+	{
+		p[i] = s[start];
+		i++;
+		start++;
+	}
+	p[i] = '\0';
+	return (p);
 }
