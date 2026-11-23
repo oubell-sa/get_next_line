@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/22 23:56:27 by saoubell          #+#    #+#             */
+/*   Updated: 2026/11/23 10:01:42 by saoubell         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 
 #include "get_next_line.h"
 
@@ -22,6 +34,23 @@ int     ft_strlen(const char *s)
         i++;
     return(i);
 }
+char	*ft_strdup(const char *s)
+{
+	int	i;
+	char	*p;
+	int	n;
+
+	i = 0;
+	n = ft_strlen(s);
+	p = malloc(n + 1);
+	while (i < n)
+	{
+		p[i] = s[i];
+		i++;
+	}
+	p[i] = '\0';
+	return (p);
+}
 char	*ft_strjoin(char const *s1, char const *s2)
 {
 	size_t	s_allo;
@@ -32,7 +61,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	i = 0;
 	j = 0;
 	if (!s1)
-		return ((char *)s2);
+		return (ft_strdup(s2));
 	if (!s1 || !s2)
 		return (NULL);
 	s_allo = ft_strlen(s1) + ft_strlen(s2);
