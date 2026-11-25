@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 09:44:37 by saoubell          #+#    #+#             */
-/*   Updated: 2026/11/23 10:02:51 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/11/24 23:45:39 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 #include <fcntl.h>
 #include <stdio.h>
 #ifndef BUFFER_SIZE
-# define BUFFER_SIZE 1
+# define BUFFER_SIZE 7000
 #endif
 char	*ft_strjoin(char const *s1, char const *s2);
 char    *ft_strchr(const char *s, int c);

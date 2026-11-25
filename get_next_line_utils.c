@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 23:56:27 by saoubell          #+#    #+#             */
-/*   Updated: 2026/11/23 10:01:42 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/11/24 20:38:46 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,8 +62,8 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	j = 0;
 	if (!s1)
 		return (ft_strdup(s2));
-	if (!s1 || !s2)
-		return (NULL);
+	if (!s2)
+		return (ft_strdup(s1));
 	s_allo = ft_strlen(s1) + ft_strlen(s2);
 	p = malloc(s_allo + 1);
 	if (!p)
