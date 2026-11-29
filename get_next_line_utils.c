@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 23:56:27 by saoubell          #+#    #+#             */
-/*   Updated: 2026/11/24 20:38:46 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/11/29 16:53:56 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,8 @@ char	*ft_strdup(const char *s)
 	i = 0;
 	n = ft_strlen(s);
 	p = malloc(n + 1);
+	if (!p)
+		return (NULL);
 	while (i < n)
 	{
 		p[i] = s[i];
