@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 23:56:09 by saoubell          #+#    #+#             */
-/*   Updated: 2026/11/29 17:32:44 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/11/30 00:10:55 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ char *retrive_rest_line(char **s, char *found_new_line, char *buffer_helper)
     char *rest;
     char *line;
     
+    line = NULL;
     rest = ft_substr(*s, found_new_line - *s + 1, ft_strlen(*s) - (found_new_line - *s + 1));
     line = ft_substr(*s, 0, found_new_line - *s + 1);
     free(*s);
@@ -39,16 +40,29 @@ char *retrive_rest_line(char **s, char *found_new_line, char *buffer_helper)
     *s = rest;
     return (line);
 }
+int read_new_line(int fd, char **s, char **found_new_line, char **buffer_helper)
+{
+    char *line;
+    int r;
+    r = read(fd, *buffer_helper, BUFFER_SIZE);
+    if (r <= 0)
+        return -1;
+    
+    (*buffer_helper)[r] = '\0';
+    line = ft_strjoin(*s, *buffer_helper);
+    free(*s);
+    *s = line;
+    *found_new_line = ft_strchr(*s, '\n');
+    return (r);
+}
 char    *get_next_line(int fd)
 {
     char	*buffer_helper;
     static char *s;
-    char *line; //= NULL;
     int r ;//= 0;
     char *found_new_line;// = NULL;
 
-    r = 0;
-    line = NULL;
+    r = 1;
     if (BUFFER_SIZE < 0 || fd < 0)
         return(NULL);
     found_new_line = ft_strchr(s, '\n');
@@ -57,14 +71,8 @@ char    *get_next_line(int fd)
     buffer_helper = malloc((size_t)BUFFER_SIZE + 1);
     if (!buffer_helper)
         return(NULL);
-    while (!found_new_line && (r = read(fd, buffer_helper, BUFFER_SIZE)) > 0)
-    {
-        buffer_helper[r] = '\0';
-        line = ft_strjoin(s, buffer_helper);
-        free(s);
-        s = line;
-        found_new_line = ft_strchr(s, '\n');
-    }
+    while (!found_new_line && r > 0)
+        r = read_new_line(fd, &s, &found_new_line, &buffer_helper);
     if (!s || !*s)//if we reached the end of the file and we haven not read anything
         return (nothing_have_been_read(&s, buffer_helper));
     if (!found_new_line)//this is for the last return definitly ther eill be no \n  
