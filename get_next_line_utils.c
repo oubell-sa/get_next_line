@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 23:56:27 by saoubell          #+#    #+#             */
-/*   Updated: 2026/11/29 16:53:56 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/12/01 05:46:51 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,3 +120,16 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	p[i] = '\0';
 	return (p);
 }
+
+// void *mj4(size_t size)
+// {
+// 	static int count = 0;
+	
+// 	count++;
+// 	if (count == 10)
+// 	{
+// 		printf("malloc failed \n");
+// 		return(NULL);
+// 	}
+// 	return(malloc(size));
+// }

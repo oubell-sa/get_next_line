@@ -6,7 +6,7 @@
 /*   By: saoubell <saoubell@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 23:56:09 by saoubell          #+#    #+#             */
-/*   Updated: 2026/11/30 00:10:55 by saoubell         ###   ########.fr       */
+/*   Updated: 2026/11/30 16:13:56 by saoubell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,8 +59,8 @@ char    *get_next_line(int fd)
 {
     char	*buffer_helper;
     static char *s;
-    int r ;//= 0;
-    char *found_new_line;// = NULL;
+    int r ;
+    char *found_new_line;
 
     r = 1;
     if (BUFFER_SIZE < 0 || fd < 0)
